@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Resume - [YOUR NAME]</title>
+    <!-- Premium Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --primary: hsl(222, 47%, 11%);
+            --secondary: hsl(210, 40%, 96%);
+            --text-main: hsl(215, 28%, 17%);
+            --text-muted: hsl(215, 16%, 47%);
+            --accent: hsl(221, 83%, 53%);
+            --border-color: hsl(214, 32%, 91%);
+            --font-display: 'Outfit', sans-serif;
+            --font-body: 'Inter', sans-serif;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: var(--font-body);
+            color: var(--text-main);
+            line-height: 1.5;
+            background-color: hsl(210, 20%, 98%);
+            padding: 40px 20px;
+            display: flex;
+            justify-content: center;
+        }
+
+        .resume-container {
+            background-color: #ffffff;
+            width: 100%;
+            max-width: 800px;
+            padding: 50px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+            border-radius: 8px;
+            border: 1px solid var(--border-color);
+        }
+
+        /* HEADER SECTION */
+        header {
+            text-align: center;
+            border-bottom: 2px solid var(--primary);
+            padding-bottom: 20px;
+            margin-bottom: 25px;
+        }
+
+        h1 {
+            font-family: var(--font-display);
+            font-size: 2.2rem;
+            font-weight: 700;
+            color: var(--primary);
+            letter-spacing: -0.5px;
+            margin-bottom: 8px;
+        }
+
+        .contact-info {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 12px;
+            font-size: 0.85rem;
+            color: var(--text-muted);
+        }
+
+        .contact-info a {
+            color: var(--accent);
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.2s ease;
+        }
+
+        .contact-info a:hover {
+            color: var(--primary);
+            text-decoration: underline;
+        }
+
+        .contact-info span:not(:last-child)::after {
+            content: "|";
+            margin-left: 12px;
+            color: var(--border-color);
+        }
+
+        /* SECTION STYLES */
+        section {
+            margin-bottom: 22px;
+        }
+
+        h2 {
+            font-family: var(--font-display);
+            font-size: 1.15rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--primary);
+            border-bottom: 1px solid var(--border-color);
+            padding-bottom: 4px;
+            margin-bottom: 12px;
+        }
+
+        .summary-text {
+            font-size: 0.9rem;
+            text-align: justify;
+        }
+
+        /* SKILLS STYLES */
+        .skills-grid {
+            display: grid;
+            gap: 6px;
+        }
+
+        .skills-row {
+            display: flex;
+            font-size: 0.9rem;
+        }
+
+        .skills-category {
+            font-weight: 600;
+            width: 180px;
+            flex-shrink: 0;
+            color: var(--primary);
+        }
+
+        .skills-list {
+            color: var(--text-main);
+        }
+
+        /* EXPERIENCE & PROJECTS STYLES */
+        .item-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            margin-bottom: 2px;
+        }
+
+        .item-title {
+            font-size: 0.95rem;
+            font-weight: 600;
+            color: var(--primary);
+        }
+
+        .item-org {
+            font-weight: 500;
+            color: var(--text-main);
+        }
+
+        .item-meta {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            font-style: italic;
+        }
+
+        .item-details {
+            font-size: 0.85rem;
+            margin-top: 4px;
+            margin-bottom: 14px;
+            padding-left: 18px;
+        }
+
+        .item-details li {
+            margin-bottom: 4px;
+            text-align: justify;
+        }
+
+        /* EDUCATION STYLES */
+        .edu-item {
+            margin-bottom: 10px;
+        }
+
+        /* PRINT STYLES - Optimized for standard paper sizes and perfect layouts */
+        @media print {
+            body {
+                background-color: #ffffff;
+                padding: 0;
+                margin: 0;
+            }
+
+            .resume-container {
+                box-shadow: none;
+                border: none;
+                padding: 0;
+                max-width: 100%;
+            }
+
+            h1 {
+                font-size: 2rem;
+            }
+
+            h2 {
+                font-size: 1rem;
+                margin-bottom: 8px;
+            }
+
+            .summary-text, .skills-row, .item-title, .item-details {
+                font-size: 8.5pt;
+            }
+
+            .item-meta {
+                font-size: 8pt;
+            }
+
+            section {
+                margin-bottom: 15px;
+            }
+
+            .item-details {
+                margin-bottom: 8px;
+            }
+
+            /* Avoid page breaks inside experience blocks */
+            .experience-item, .edu-item, .project-item {
+                page-break-inside: avoid;
+            }
+
+            /* Direct print-to-PDF margin adjustments */
+            @page {
+                size: letter;
+                margin: 0.4in;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="resume-container">
+        
+        <!-- HEADER -->
+        <header>
+            <h1>[YOUR NAME]</h1>
+            <div class="contact-info">
+                <span>[City, State, Zip]</span>
+                <span>[Phone Number]</span>
+                <span><a href="mailto:[Email Address]">[Email Address]</a></span>
+                <span><a href="https://linkedin.com/in/[LinkedIn Profile]" target="_blank">linkedin.com/in/[LinkedIn Profile]</a></span>
+                <span><a href="https://github.com/[GitHub Username]" target="_blank">github.com/[GitHub Username]</a></span>
+            </div>
+        </header>
+
+        <!-- PROFESSIONAL SUMMARY -->
+        <section>
+            <h2>Professional Summary</h2>
+            <p class="summary-text">
+                A highly motivated and results-driven <strong>[Target Role Title]</strong> with <strong>[YOE]</strong> years of experience specializing in <strong>[Core Competency 1]</strong>, <strong>[Core Competency 2]</strong>, and <strong>[Core Competency 3]</strong>. Proven track record of delivering high-performance solutions, optimizing application latency, and leading cross-functional teams. Adept at analyzing complex problems and engineering scalable systems that align with business objectives.
+            </p>
+        </section>
+
+        <!-- CORE SKILLS -->
+        <section>
+            <h2>Core Skills</h2>
+            <div class="skills-grid">
+                <div class="skills-row">
+                    <div class="skills-category">Languages</div>
+                    <div class="skills-list">[e.g., Python, JavaScript, TypeScript, SQL, HTML/CSS]</div>
+                </div>
+                <div class="skills-row">
+                    <div class="skills-category">Frameworks & Libraries</div>
+                    <div class="skills-list">[e.g., React, Next.js, Node.js, FastAPI, Flask, Pandas]</div>
+                </div>
+                <div class="skills-row">
+                    <div class="skills-category">Databases & Caching</div>
+                    <div class="skills-list">[e.g., PostgreSQL, SQLite, MongoDB, Redis]</div>
+                </div>
+                <div class="skills-row">
+                    <div class="skills-category">Tools & DevOps</div>
+                    <div class="skills-list">[e.g., Git, Docker, AWS (S3, EC2), GitHub Actions, CI/CD]</div>
+                </div>
+                <div class="skills-row">
+                    <div class="skills-category">Methodologies</div>
+                    <div class="skills-list">[e.g., Agile/Scrum, Test-Driven Development (TDD), RESTful API Design]</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- PROFESSIONAL EXPERIENCE -->
+        <section>
+            <h2>Professional Experience</h2>
+            
+            <div class="experience-item">
+                <div class="item-header">
+                    <div>
+                        <span class="item-title">[Job Title]</span> | <span class="item-org">[Company Name]</span>
+                    </div>
+                    <span class="item-meta">[Start Month Year] – [End Month Year or Present] | [City, State / Remote]</span>
+                </div>
+                <ul class="item-details">
+                    <li>[XYZ Action Bullet 1] (e.g., Spearheaded the migration of a legacy monolithic backend to a microservices architecture, reducing deployment cycle times by 40% and increasing service availability to 99.99% using Docker and AWS.)</li>
+                    <li>[XYZ Action Bullet 2] (e.g., Optimized database query performance by 65% for high-throughput reporting endpoints by designing strategic indexes and query batching protocols in PostgreSQL.)</li>
+                    <li>[XYZ Action Bullet 3] (e.g., Mentored a team of 4 junior developers on clean code practices and established a robust CI/CD pipeline, reducing code review iterations by 25%.)</li>
+                </ul>
+            </div>
+
+            <div class="experience-item">
+                <div class="item-header">
+                    <div>
+                        <span class="item-title">[Job Title]</span> | <span class="item-org">[Previous Company Name]</span>
+                    </div>
+                    <span class="item-meta">[Start Month Year] – [End Month Year] | [City, State]</span>
+                </div>
+                <ul class="item-details">
+                    <li>[XYZ Action Bullet 1] (e.g., Engineered a responsive, high-performance customer dashboard utilizing React and TypeScript, resulting in a 30% increase in user engagement and 15% lower bounce rate.)</li>
+                    <li>[XYZ Action Bullet 2] (e.g., Designed and integrated a standardized payment gateway service supporting multiple vendors (UPI, Card, NetBanking), processing $150K+ in monthly transactions with zero critical errors.)</li>
+                    <li>[XYZ Action Bullet 3] (e.g., Authored 50+ unit and integration tests using Jest and pytest, boosting overall test coverage from 60% to 88% and eliminating critical production regressions.)</li>
+                </ul>
+            </div>
+
+        </section>
+
+        <!-- KEY PROJECTS -->
+        <section>
+            <h2>Key Projects</h2>
+
+            <div class="project-item">
+                <div class="item-header">
+                    <div>
+                        <span class="item-title">[Project Name]</span> | <span class="item-meta"><a href="#" target="_blank">[GitHub/Demo Link]</a></span>
+                    </div>
+                    <span class="item-meta">[Month Year]</span>
+                </div>
+                <ul class="item-details">
+                    <li>[XYZ Action Bullet 1] (e.g., Developed an automated cash reconciliation tool that parses multi-source CSV reports (CRM, Notepad, Bank) and flags discrepancies, saving finance teams 12+ hours of manual auditing weekly.)</li>
+                    <li>[XYZ Action Bullet 2] (e.g., Implemented fuzzy matching algorithms with RapidFuzz, achieving a 94% accuracy rate in pairing notepad logs with formal CRM entries.)</li>
+                </ul>
+            </div>
+
+        </section>
+
+        <!-- EDUCATION -->
+        <section>
+            <h2>Education</h2>
+
+            <div class="edu-item">
+                <div class="item-header">
+                    <div>
+                        <span class="item-title">[Degree Name] in [Major/Field]</span> | <span class="item-org">[University Name]</span>
+                    </div>
+                    <span class="item-meta">[Graduation Year] | [City, State]</span>
+                </div>
+                <ul class="item-details">
+                    <li>Details: [e.g., Cumulative GPA: X.XX/4.0 | Dean's List | Relevant Coursework: Data Structures, Database Systems]</li>
+                </ul>
+            </div>
+
+        </section>
+
+    </div>
+
+</body>
+</html>

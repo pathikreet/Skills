@@ -1,0 +1,147 @@
+\documentclass[letterpaper,10pt]{article}
+
+\usepackage{latexsym}
+\usepackage[empty]{fullpage}
+\usepackage{titlesec}
+\usepackage{marvosym}
+\usepackage[usenames,dvipsnames]{color}
+\usepackage{verbatim}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+\usepackage{fancyhdr}
+\usepackage[english]{babel}
+\usepackage{tabularx}
+\input{glyphtounicode}
+
+% Adjust margins
+\addtolength{\oddsidemargin}{-0.5in}
+\addtolength{\evensidemargin}{-0.5in}
+\addtolength{\textwidth}{1.0in}
+\addtolength{\topmargin}{-0.5in}
+\addtolength{\textheight}{1.0in}
+
+\urlstyle{same}
+
+\raggedbottom
+\raggedright
+\setlength{\tabcolsep}{0in}
+
+% Sections formatting
+\titleformat{\section}{
+  \vspace{-4pt}\scshape\raggedright\large
+}{}{0em}{}[\color{black}\titlerule \vspace{-5pt}]
+
+% Ensure PDF is machine-readable (ATS friendly)
+\pdfgentounicode=1
+
+%-------------------------
+% Custom commands
+\newcommand{\resumeItem}[1]{
+  \item\small{
+    {#1 \vspace{-2pt}}
+  }
+}
+
+\newcommand{\resumeSubheading}[4]{
+  \vspace{-2pt}\item
+    \begin{tabular*}{0.97\textwidth}[t]{l@{\extracolsep{\fill}}r}
+      \textbf{#1} & #2 \\
+      \textit{\small#3} & \textit{\small #4} \\
+    \end{tabular*}\vspace{-7pt}
+}
+
+\newcommand{\resumeProjectHeading}[2]{
+    \item
+    \begin{tabular*}{0.97\textwidth}{l@{\extracolsep{\fill}}r}
+      \small\textbf{#1} & #2 \\
+    \end{tabular*}\vspace{-7pt}
+}
+
+\newcommand{\resumeSubHeadingListStart}{\begin{itemize}[leftmargin=0.15in, label={}]}
+\newcommand{\resumeSubHeadingListEnd}{\end{itemize}}
+\newcommand{\resumeItemListStart}{\begin{itemize}}
+\newcommand{\resumeItemListEnd}{\end{itemize}\vspace{-5pt}}
+
+%-------------------------------------------
+%%%%%%  RESUME STARTS HERE  %%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+
+\begin{document}
+
+%----------HEADING----------
+\begin{center}
+    \textbf{\Huge \scshape [YOUR NAME]} \\ \vspace{8pt}
+    \small [City, State, Zip] $|$ [Phone Number] $|$ \href{mailto:[Email Address]}{\underline{[Email Address]}} $|$ 
+    \href{https://linkedin.com/in/[LinkedIn Profile]}{\underline{linkedin.com/in/[LinkedIn Profile]}} $|$
+    \href{https://github.com/[GitHub Username]}{\underline{github.com/[GitHub Username]}}
+\end{center}
+
+
+%-----------SUMMARY-----------
+\section{Professional Summary}
+ \small{A highly motivated and results-driven \textbf{[Target Role Title]} with \textbf{[YOE]} years of experience specializing in \textbf{[Core Competency 1]}, \textbf{[Core Competency 2]}, and \textbf{[Core Competency 3]}. Proven track record of delivering high-performance solutions, optimizing application latency, and leading cross-functional teams. Adept at analyzing complex problems and engineering scalable systems that align with business objectives.}
+
+
+%-----------TECHNICAL SKILLS-----------
+\section{Core Skills}
+ \begin{itemize}[leftmargin=0.15in, label={}]
+    \small{\item{
+     \textbf{Languages}{: [e.g., Python, JavaScript, TypeScript, SQL, HTML/CSS]} \\
+     \textbf{Frameworks \& Libraries}{: [e.g., React, Next.js, Node.js, FastAPI, Flask, Pandas]} \\
+     \textbf{Databases \& Caching}{: [e.g., PostgreSQL, SQLite, MongoDB, Redis]} \\
+     \textbf{Tools \& DevOps}{: [e.g., Git, Docker, AWS (S3, EC2), GitHub Actions, CI/CD]} \\
+     \textbf{Methodologies}{: [e.g., Agile/Scrum, Test-Driven Development (TDD), RESTful API Design]}
+    }}
+ \end{itemize}
+
+
+%-----------EXPERIENCE-----------
+\section{Professional Experience}
+  \resumeSubHeadingListStart
+
+    \resumeSubheading
+      {[Company Name]}{[City, State / Remote]}
+      {[Job Title]}{[Start Month Year] -- [End Month Year or Present]}
+      \resumeItemListStart
+        \resumeItem{[XYZ Action Bullet 1] (e.g., Spearheaded the migration of a legacy monolithic backend to a microservices architecture, reducing deployment cycle times by 40\% and increasing service availability to 99.99\% using Docker and AWS.)}
+        \resumeItem{[XYZ Action Bullet 2] (e.g., Optimized database query performance by 65\% for high-throughput reporting endpoints by designing strategic indexes and query batching protocols in PostgreSQL.)}
+        \resumeItem{[XYZ Action Bullet 3] (e.g., Mentored a team of 4 junior developers on clean code practices and established a robust CI/CD pipeline, reducing code review iterations by 25\%.)}
+      \resumeItemListEnd
+
+    \resumeSubheading
+      {[Previous Company Name]}{[City, State]}
+      {[Job Title]}{[Start Month Year] -- [End Month Year]}
+      \resumeItemListStart
+        \resumeItem{[XYZ Action Bullet 1] (e.g., Engineered a responsive, high-performance customer dashboard utilizing React and TypeScript, resulting in a 30\% increase in user engagement and 15\% lower bounce rate.)}
+        \resumeItem{[XYZ Action Bullet 2] (e.g., Designed and integrated a standardized payment gateway service supporting multiple vendors (UPI, Card, NetBanking), processing \$150K+ in monthly transactions with zero critical errors.)}
+        \resumeItem{[XYZ Action Bullet 3] (e.g., Authored 50+ unit and integration tests using Jest and pytest, boosting overall test coverage from 60\% to 88\% and eliminating critical production regressions.)}
+      \resumeItemListEnd
+
+  \resumeSubHeadingListEnd
+
+
+%-----------PROJECTS-----------
+\section{Key Projects}
+  \resumeSubHeadingListStart
+    \resumeProjectHeading
+      {\textbf{[Project Name]} $|$ \emph{[GitHub/Demo Link]}}{[Month Year]}
+      \resumeItemListStart
+        \resumeItem{[XYZ Action Bullet 1] (e.g., Developed an automated cash reconciliation tool that parses multi-source CSV reports (CRM, Notepad, Bank) and flags discrepancies, saving finance teams 12+ hours of manual auditing weekly.)}
+        \resumeItem{[XYZ Action Bullet 2] (e.g., Implemented fuzzy matching algorithms with RapidFuzz, achieving a 94\% accuracy rate in pairing notepad logs with formal CRM entries.)}
+      \resumeItemListEnd
+  \resumeSubHeadingListEnd
+
+
+%-----------EDUCATION-----------
+\section{Education}
+  \resumeSubHeadingListStart
+    \resumeSubheading
+      {[University Name]}{[City, State]}
+      {[Degree Name] in [Major/Field]}{[Graduation Year]}
+      \resumeItemListStart
+        \resumeItem{Details: [e.g., Cumulative GPA: X.XX/4.0 | Dean's List | Relevant Coursework: Data Structures, Database Systems]}
+      \resumeItemListEnd
+  \resumeSubHeadingListEnd
+
+%-------------------------------------------
+\end{document}
