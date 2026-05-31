@@ -16,6 +16,19 @@ An agentic skill designed to gather profile metadata, analyze a target Job Descr
 
 ---
 
+## Directory Structure & Automation
+
+The resume builder skill is organized into a highly modular and proper directory structure:
+- **`resources/templates/`**: Contains core raw templates (`markdown_template.md`, `html_template.html`, `latex_template.tex`) with standardized placeholders.
+- **`scripts/render_resume.py`**: A helper automation script that generates standard output formats (`resume.md`, `resume.html`, `resume.tex`) inside an `output/` directory by loading user profile attributes from `profile_sample.json`.
+
+To run the automation script:
+```bash
+python .agent/skills/resume-builder/scripts/render_resume.py
+```
+
+---
+
 ## Step-by-Step Execution Workflow
 
 As an AI coding assistant, when the user invokes this skill, you must execute the following systematic workflow:

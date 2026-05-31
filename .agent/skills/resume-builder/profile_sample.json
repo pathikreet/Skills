@@ -1,0 +1,51 @@
+{
+    "name": "Jane Doe",
+    "location": "San Francisco, CA 94105",
+    "phone": "+1 (555) 019-2834",
+    "email": "jane.doe@example.com",
+    "linkedin": "https://linkedin.com/in/janedoe",
+    "linkedin_username": "janedoe",
+    "github": "https://github.com/janedoe",
+    "github_username": "janedoe",
+    "target_role": "Senior Software Engineer",
+    "years_of_experience": 6,
+    "core_competencies": [
+        "Distributed Systems Architecture",
+        "Cloud Native Development",
+        "High-Performance APIs"
+    ],
+    "skills": {
+        "Languages": [
+            "Python",
+            "Go",
+            "TypeScript",
+            "SQL",
+            "HTML/CSS"
+        ],
+        "Frameworks & Libraries": [
+            "FastAPI",
+            "React",
+            "Next.js",
+            "gRPC",
+            "Pytest"
+        ],
+        "Databases & Caching": [
+            "PostgreSQL",
+            "Redis",
+            "Elasticsearch"
+        ],
+        "Tools & DevOps": [
+            "Docker",
+            "Kubernetes",
+            "AWS (EKS, S3, RDS)",
+            "GitHub Actions",
+            "Git"
+        ],
+        "Methodologies": [
+            "Microservices Design",
+            "CI/CD",
+            "Test-Driven Development (TDD)",
+            "Agile/Scrum"
+        ]
+    }
+}
