@@ -1,6 +1,6 @@
 ---
 name: flight-scout
-description: Scout date and nearby-airport combinations across a 1-2 month travel window to find the cheapest flight options, then assist booking via deep links or Playwright with a visible sidecar browser. Asks the user for month, origin, destination, passenger composition (adults/children/infants), and trip type; returns a single merged ranked table (cheapest-first) with rich-HTML flight details and sources per row. Uses minimal, cached searches and tracker-less browsing to avoid repeated-lookup effects and stale data. Needs a persistent filesystem for its cache.
+description: Scout date and nearby-airport combinations across a 1-2 month travel window to find the cheapest flight options, then assist booking via deep links or Playwright with a visible sidecar browser. Asks the user for month, origin, destination, passenger composition (adults/children/infants), and trip type; returns a single merged ranked table (cheapest-first) with rich-HTML flight details and sources per row. Uses minimal, cached searches and tracker-less browsing (Brave private window with Tor when installed, with automatic fallbacks) to avoid repeated-lookup effects and stale data. Needs a persistent filesystem for its cache.
 runs_on: agent_runtimes with persistent filesystem (laptop, Perplexity Computer, Claude remote runs)
 ---
 
@@ -14,6 +14,8 @@ Run `python scripts/env_check.py` (add `--expect-prior` on every turn after the 
 - persistent = true: multi-turn mode; the cache and budgets work across turns.
 - persistent = false or "unknown": show the returned warning to the user verbatim. Tell them the cache only works on a persistent filesystem (their laptop, or a persistent sandbox such as Perplexity Computer or Claude remote runs), and that a short-lived sandbox or plain browser chat will lose it between turns. Then switch to single-turn mode: gather all inputs, run the whole funnel in ONE turn, and at the end print `python scripts/guard.py export` output in a code block so the user can paste it back next time (restore with `guard.py import --file`).
 - A sentinel from an earlier turn that has gone missing proves the filesystem was reset; first-turn detection is only heuristic, so always show the warning when the result is not a clean true.
+
+Then run `python scripts/browser_pick.py` to choose the browser (see Browsing hygiene).
 
 ## Inputs (ask the user before searching, in one consolidated turn)
 
@@ -55,12 +57,24 @@ Pass 2, deep verify (max 3 calls per source per run, one per top date pair):
 
 ## Browsing hygiene (tracker-less, one session per source)
 
-Published tests find no consistent price effect from incognito or repeated searches, but the user reports inflated fares on repeated same-route lookups from one IP, so treat each lookup as costly. Layer these, since browser and network defences solve different problems:
+Published tests find no consistent price effect from incognito or repeated searches, but the user reports inflated fares on repeated same-route lookups from one IP, so treat each lookup as costly.
 
-- Browser: Mullvad Browser (uniform fingerprint, strongest without Tor) or Brave private window (fingerprint randomization, built-in tracker blocking) are preferred. Alternatives: LibreWolf (hardened Firefox), Tor Browser (strongest anonymity but slow and often blocked by OTAs), Safari Private + iCloud Private Relay (requires iCloud+).
-- Network: Mullvad Browser and LibreWolf do not hide the IP, so pair them with a VPN or per-session exit IP. Regional exits can change displayed fares, but currency conversion and foreign-transaction fees can erase any saving; compare only per request and mind site ToS.
-- State: a fresh profile or container per source; never reuse cookies or sessions between OTAs.
-- Behaviour: one lookup per source, then alerts.
+Run `python scripts/browser_pick.py` and use the returned `choice`. It detects installed browsers and returns them in this preference order:
+
+1. Brave private window with Tor (`brave --incognito --tor`): the user's preferred option when installed. It routes the window through Tor, hiding the IP. It is NOT Tor Browser: it keeps Brave's normal fingerprint surface, so protection against fingerprinting is weaker.
+2. Mullvad Browser (uniform fingerprint; needs a VPN or exit IP, since it does not hide the IP).
+3. Brave private window without Tor (fingerprint randomization and tracker blocking; needs a VPN).
+4. LibreWolf (hardened Firefox; needs a VPN).
+5. Tor Browser (strongest anonymity, slow, same exit-blocking risk as option 1).
+6. Firefox private window with strict Enhanced Tracking Protection and containers (needs a VPN).
+7. Safari Private Browsing with iCloud Private Relay (macOS, needs iCloud+).
+8. Chromium-family incognito: last resort, no tracker blocking or IP masking.
+
+Fallback rules:
+- If the preferred option is not installed, the script returns the next available one; tell the user which one is in use and why.
+- If a source blocks or CAPTCHAs the session (common with Tor exits), do not retry it. Re-run `browser_pick.py --skip <ids already tried>` and use the next option for that source only, still honoring the guard.py budgets.
+- Tor exit IPs are in random countries. Force India point of sale and INR; discard any fare shown in another currency or region, because it is not comparable.
+- State: one fresh session per source; never reuse cookies between OTAs. Regional exits can change displayed fares, but currency conversion and foreign-transaction fees can erase any saving; mind site ToS.
 
 ## Round-trip combination logic
 
@@ -83,13 +97,14 @@ Rules:
 - Flights is rich HTML in a single cell: onward leg first, return leg on a NEW LINE via <br>, same cell. Each leg shows airline+flight number, airports, departure and arrival times with timezone and +1d markers. If HTML is not rendered, join legs with " / "; never split legs into separate rows.
 - One-way: Flights cell has only the single leg.
 - Sources is MANDATORY: every source that verified the fare.
-- Below the table: cheapest callout, fastest callout (each with airport pair), excluded-source notes, data timestamp, and the persistence warning if one applied.
+- Below the table: cheapest callout, fastest callout (each with airport pair), excluded-source notes, data timestamp, the browser used, and the persistence warning if one applied.
 
 ## Scripts
 
 Run from the working directory; state is stored in .flight_scout/.
 
 - scripts/env_check.py [--expect-prior]: Step 0 persistence detection.
+- scripts/browser_pick.py [--skip IDS]: detects Brave (Tor window first) and the fallback ladder; prints the launch command.
 - scripts/guard.py reset: start of every run; clears budget counters.
 - scripts/guard.py check --source S --stage scan|verify --fp-json '{...}': BEFORE each search. Returns cache_hit (use the cached result, do not search), go (proceed), or exits 3 with budget_exceeded (do NOT search, do NOT retry; note the skipped source).
 - scripts/guard.py store --source S --stage scan|verify --fp-json '{...}' --result-file F: AFTER each search, to cache the result for 24h.
@@ -112,7 +127,7 @@ The fingerprint JSON must include origin, dest, dates, pax counts and cabin so i
 3. TTL cache: 24h default; surface the data timestamp. Effective only on a persistent filesystem (see Step 0).
 4. Single-pass batching: deep-verify calls in parallel, once. No conversational re-searching.
 5. Graceful degradation: blocked or rate-limited sources are noted and skipped, never retry-looped.
-6. Tracker-less, one-session-per-source browsing as described above.
+6. Tracker-less, one-session-per-source browsing via browser_pick.py (Brave Tor window preferred, automatic fallback).
 7. Access realism: Google Flights has no public API; scraping needs throttling. Declare coverage honestly.
 8. Fair use: respect rate limits and ToS.
 9. Booking safety: re-verify fare pre-handoff; never submit payment or PII autonomously.
