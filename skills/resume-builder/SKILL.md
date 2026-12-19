@@ -24,7 +24,7 @@ The resume builder skill is organized into a highly modular and proper directory
 
 To run the automation script:
 ```bash
-python .agent/skills/resume-builder/scripts/render_resume.py
+python skills/resume-builder/scripts/render_resume.py
 ```
 
 ---
